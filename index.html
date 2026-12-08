@@ -1,24 +1,109 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8">
+<html>
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DEAD WALL</title>
 <style>
-*{box-sizing:border-box;font-family:Arial}
-body{margin:0;background:#111;color:#fff;text-align:center}
-.top{display:flex;justify-content:space-between;background:#000;padding:8px}
-.hp{width:100px;height:12px;background:#333;border-radius:8px;overflow:hidden}
-.f{height:100%;background:#00c853;width:100%}
-.f.e{background:red}
-header{background:#c40000;padding:12px}
-h1{margin:0;font-size:30px}
-.card{background:#222;margin:12px;padding:15px;border-radius:14px}
-button{padding:12px 16px;margin:6px;border:0;border-radius:10px;background:#c40000;color:#fff;font-weight:bold}
-button.y{background:#ffcc00;color:#000}
-button.g{background:#444}
-.area{background:#c2a06b;min-height:320px;border-radius:12px;padding:10px}
-.walls{display:flex;gap:8px;justify-content:space-around;align-items:flex-end;height:280px}
-.w{width:30%;height:170px;background:#8a2b1d;border:3px solid #000;border-radius:6px;display:flex;flex-direction:column;justify-content:end;align-items:center;padding:6px;cursor:pointer}
-.w.sel{outline:4px solid #ffcc00}
-.hidden{display:none}
-.small{font-size:13px;color:#ccc}
-</style></head><body>
+body {
+margin: 0;
+background: #111;
+color: white;
+text-align: center;
+font-family: Arial;
+}
+header {
+background: #c40000;
+padding: 12px;
+}
+.card {
+background: #222;
+margin: 12px;
+padding: 15px;
+border-radius: 14px;
+}
+button {
+padding: 12px;
+margin: 6px;
+border: 0;
+border-radius: 10px;
+background: #c40000;
+color: white;
+font-weight: bold;
+}
+.walls {
+display: flex;
+gap: 8px;
+}
+.w {
+width: 30%;
+height: 160px;
+background: #8a2b1d;
+border: 3px solid black;
+padding: 6px;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>DEAD WALL</h1>
+<p>Hide. Guess. Shoot.</p>
+</header>
+<div class="card" id="home">
+<h2>Choose Mode</h2>
+<button onclick="start()">PLAY 1v1</button>
+<button onclick="start()">DUO 2v2</button>
+<button onclick="start()">TEAM 4v4</button>
+<p id="info">Wall collapse after 3 hits</p>
+</div>
+<div class="card" id="game" style="display:none">
+<h2>Pick Your Wall</h2>
+<div class="walls">
+<div class="w" onclick="pick(1)">WALL 1<br>🧱</div>
+<div class="w" onclick="pick(2)">WALL 2<br>🧱</div>
+<div class="w" onclick="pick(3)">WALL 3<br>🧱</div>
+</div>
+<p id="msg">Pick wall first</p>
+<button onclick="shoot()">🎯 SHOOT</button>
+<button onclick="back()">HOME</button>
+</div>
+<script>
+let myWall = 0;
+let myHP = 100;
+let enHP = 100;
+function start() {
+document.getElementById("home").style.display = "none";
+document.getElementById("game").style.display = "block";
+}
+function back() {
+document.getElementById("home").style.display = "block";
+document.getElementById("game").style.display = "none";
+}
+function pick(n) {
+myWall = n;
+document.getElementById("msg").innerText = "You hide Wall " + n + " - Now SHOOT!";
+}
+function shoot() {
+if (myWall == 0) {
+alert("Pick wall first!");
+return;
+}
+enHP = enHP - 30;
+myHP = myHP - 30;
+document.getElementById("msg").innerText = "HIT! Enemy HP: " + enHP + " Your HP: " + myHP;
+if (enHP <= 0) {
+alert("YOU WIN! +1 support bullet for teammate!");
+enHP = 100;
+myHP = 100;
+back();
+}
+if (myHP <= 0) {
+alert("YOU DIE! You go watch teammates");
+myHP = 100;
+enHP = 100;
+back();
+}
+}
+</script>
+</body>
+</html>

@@ -14,12 +14,12 @@ font-family: Arial;
 }
 header {
 background: #c40000;
-padding: 12px;
+padding: 10px;
 }
 .card {
 background: #222;
 margin: 12px;
-padding: 15px;
+padding: 12px;
 border-radius: 14px;
 }
 button {
@@ -31,40 +31,97 @@ background: #c40000;
 color: white;
 font-weight: bold;
 }
+.human {
+width: 100%;
+height: 170px;
+object-fit: cover;
+border-radius: 10px;
+border: 3px solid #ffcc00;
+}
 .walls {
 display: flex;
 gap: 8px;
 }
 .w {
-width: 30%;
-height: 160px;
-background: #8a2b1d;
-border: 3px solid black;
+width: 33%;
+background: #5a180e;
 padding: 6px;
+border-radius: 10px;
+}
+.top {
+display: flex;
+justify-content: space-between;
+background: black;
+padding: 8px;
+}
+.top img {
+width: 40px;
+height: 40px;
+border-radius: 50%;
+object-fit: cover;
 }
 </style>
 </head>
 <body>
+<div class="top">
+<div>
+<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100">
+<br>
+<b>YOU</b>
+<br>
+<span id="myT">100 HP</span>
+</div>
+<div>
+<b>DEAD WALL</b>
+<br>
+<span>🔴🔴🔴</span>
+</div>
+<div>
+<img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100">
+<br>
+<b>ENEMY</b>
+<br>
+<span id="enT">100 HP</span>
+</div>
+</div>
 <header>
 <h1>DEAD WALL</h1>
-<p>Hide. Guess. Shoot.</p>
+<p>Real Human - Hide. Guess. Shoot.</p>
 </header>
 <div class="card" id="home">
-<h2>Choose Mode</h2>
-<button onclick="start()">PLAY 1v1</button>
-<button onclick="start()">DUO 2v2</button>
-<button onclick="start()">TEAM 4v4</button>
-<p id="info">Wall collapse after 3 hits</p>
+<h2>Choose Your Soldier</h2>
+<p>Pick character, then play</p>
+<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400" class="human">
+<p>Soldier Man - Sniper</p>
+<button onclick="start()">PLAY WITH THIS SOLDIER</button>
+<br>
+<img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400" class="human">
+<p>Soldier Girl - Black Widow</p>
+<button onclick="start()">PLAY WITH THIS SOLDIER</button>
 </div>
 <div class="card" id="game" style="display:none">
-<h2>Pick Your Wall</h2>
+<h2>Pick Wall - Human Dey Behind Am</h2>
 <div class="walls">
-<div class="w" onclick="pick(1)">WALL 1<br>🧱</div>
-<div class="w" onclick="pick(2)">WALL 2<br>🧱</div>
-<div class="w" onclick="pick(3)">WALL 3<br>🧱</div>
+<div class="w" onclick="pick(1)">
+<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300" class="human">
+<b>WALL 1</b>
+</div>
+<div class="w" onclick="pick(2)">
+<img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300" class="human">
+<b>WALL 2</b>
+</div>
+<div class="w" onclick="pick(3)">
+<img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300" class="human">
+<b>WALL 3</b>
+</div>
 </div>
 <p id="msg">Pick wall first</p>
-<button onclick="shoot()">🎯 SHOOT</button>
+<p>Pose:</p>
+<button onclick="pose('Standing')">STAND</button>
+<button onclick="pose('Crouching')">CROUCH</button>
+<button onclick="pose('Lying')">LIE</button>
+<br>
+<button onclick="shoot()">SHOOT 🎯</button>
 <button onclick="back()">HOME</button>
 </div>
 <script>
@@ -83,6 +140,9 @@ function pick(n) {
 myWall = n;
 document.getElementById("msg").innerText = "You hide Wall " + n + " - Now SHOOT!";
 }
+function pose(p) {
+document.getElementById("msg").innerText = "Pose: " + p + " - Human don " + p;
+}
 function shoot() {
 if (myWall == 0) {
 alert("Pick wall first!");
@@ -91,14 +151,16 @@ return;
 enHP = enHP - 30;
 myHP = myHP - 30;
 document.getElementById("msg").innerText = "HIT! Enemy HP: " + enHP + " Your HP: " + myHP;
+document.getElementById("myT").innerText = myHP + " HP";
+document.getElementById("enT").innerText = enHP + " HP";
 if (enHP <= 0) {
-alert("YOU WIN! +1 support bullet for teammate!");
+alert("YOU WIN! Human enemy don fall!");
 enHP = 100;
 myHP = 100;
 back();
 }
 if (myHP <= 0) {
-alert("YOU DIE! You go watch teammates");
+alert("YOU DIE! Your human don fall!");
 myHP = 100;
 enHP = 100;
 back();
